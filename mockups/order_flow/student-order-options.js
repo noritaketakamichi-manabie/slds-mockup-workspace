@@ -27,7 +27,7 @@
       var row = document.createElement('tr'); row.id = 'order-row-' + id; row.dataset.orderId = id;
       var detailId = 'order-detail-' + id;
       row.innerHTML = '<td class="sov-products"></td><td>' + id + '</td><td>' + date + '</td><td class="sov-status"></td><td><button type="button" class="sov-detail-button" aria-expanded="false" aria-controls="' + detailId + '">詳細</button></td>';
-      row.querySelector('.sov-products').innerHTML = product ? product.innerHTML : '';
+      if (product) row.querySelector('.sov-products').appendChild(product.cloneNode(true));
       if (directStatus) row.querySelector('.sov-status').innerHTML = directStatus.outerHTML;
       var detailRow = document.createElement('tr'); detailRow.id = detailId; detailRow.className = 'sov-detail-row'; detailRow.hidden = true;
       detailRow.innerHTML = '<td colspan="5"></td>'; detailRow.querySelector('td').appendChild(detail.querySelector('dl').cloneNode(true));

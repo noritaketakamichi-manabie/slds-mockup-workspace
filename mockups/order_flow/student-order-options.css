@@ -8,6 +8,11 @@
 .sov-table th { background: #fafaf9; text-align: left; }
 .sov-table th:nth-child(1) { width: 45%; } .sov-table th:nth-child(2) { width: 16%; } .sov-table th:nth-child(3) { width: 14%; } .sov-table th:nth-child(4) { width: 10%; } .sov-table th:nth-child(5) { width: 15%; }
 .sov-products { line-height: 1.7; }
+.sov-products ul, .sov-list .order-summary-products { display: block; list-style: disc outside; margin: 8px 0 0 1.25rem; padding-left: 1rem; }
+.sov-products li, .sov-list .order-summary-products li { display: list-item; margin: 3px 0; overflow-wrap: anywhere; }
+.sov-products [role="list"], .sov-list .order-summary-products[role="list"] { display: block; list-style: none; margin: 8px 0 0 1.25rem; padding-left: 1rem; }
+.sov-products [role="listitem"], .sov-list .order-summary-products [role="listitem"] { display: list-item; list-style: disc outside; margin: 3px 0; overflow-wrap: anywhere; }
+.sov-list .order-summary-products { line-height: 1.7; }
 .sov-detail-row td { background: #fafaf9; }
 .sov-detail-button { border: 1px solid #d8dde6; border-radius: 4px; background: #fff; padding: 4px 8px; cursor: pointer; }
 .sov-list .order-history { margin-bottom: .75rem; }
