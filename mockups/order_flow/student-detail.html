@@ -504,7 +504,8 @@
       a.field-link { color: #0070d2; text-decoration: none; }
       a.field-link:hover { text-decoration: underline; }
     </style>
-  </head>
+  <link rel="stylesheet" href="student-history.css">
+</head>
   <body>
     <div class="slds-scope">
 
@@ -922,7 +923,34 @@
               <div style="padding: 2rem; text-align: center; color: #706e6b;">コース情報がここに表示されます</div>
             </div>
             <div id="tabContent-order" class="tab-content" style="display:none;">
-              <div style="padding: 2rem; text-align: center; color: #706e6b;">オーダー情報がここに表示されます</div>
+              <div class="order-workspace">
+                <div class="order-list-card" id="student-products">
+                  <div class="order-list-head"><h2>生徒商品 <span aria-live="polite"></span></h2><span>基準日 2026/03/10（モック）</span></div>
+                  <div class="order-toolbar"><button class="order-filter is-active" data-filter="continued" aria-pressed="true">継続商品</button><button class="order-filter" data-filter="single" aria-pressed="false">単発商品</button><button class="order-filter" data-filter="all" aria-pressed="false">すべて</button><label><input type="checkbox" id="showEnded"> 終了・キャンセルを含める</label></div>
+                  <div class="product-grid">
+                    <article class="student-product" data-kind="continued" data-ended="false"><strong>中1継続クラス受講</strong><span class="order-status status-planned">受講予定</span><dl><dt>受講期間</dt><dd>2026/04/01〜未定</dd><dt>コース・クラス</dt><dd>国語 週1コマ / 国語Aクラス<br>数学 週2コマ / 数学Bクラス<br>理科 週1コマ / 未登録</dd><dt>割引適用期間</dt><dd>2026/04/01〜04/30 初月：春季キャンペーン<br>2026/05/01〜 兄弟割引・特待生割引</dd></dl><div class="child-product" data-ended="false">付随教材：国語教材（提供予定）</div><div class="child-product" data-ended="false">付随教材：数学教材（提供予定）</div></article>
+                    <article class="student-product" data-kind="continued" data-ended="false"><strong>2025中1継続個別コース商品テスト</strong><span class="order-status status-active">受講中</span><dl><dt>受講期間</dt><dd>2026/02/01〜03/31</dd><dt>コース・クラス</dt><dd>社会 週2コマ / 社会Bクラス<br>理科 週1コマ / 理科Cクラス</dd><dt>割引適用期間</dt><dd>2026/02/01〜03/31 兄弟割引・継続割引</dd></dl><div class="child-product" data-ended="true">付随教材：英語教材 <span class="order-status status-cancel">キャンセル</span></div></article>
+                    <article class="student-product" data-kind="single" data-ended="false"><strong>単発春期講習</strong><span class="order-status status-planned">受講予定</span><dl><dt>受講期間</dt><dd>2026/03/20</dd><dt>コース・クラス</dt><dd>春期特別講座</dd><dt>割引適用期間</dt><dd>なし</dd></dl><p>商品情報：2026年3月請求済み</p></article>
+                    <article class="student-product" data-kind="single" data-ended="true"><strong>入会費</strong><span class="order-status status-active">提供済</span><dl><dt>受講期間</dt><dd>2026/03/01</dd><dt>コース・クラス</dt><dd>入会手続き</dd><dt>割引適用期間</dt><dd>なし</dd></dl></article>
+                    <article class="student-product" data-kind="single" data-ended="true"><strong>冬期講習</strong><span class="order-status status-ended">終了</span><dl><dt>受講期間</dt><dd>2025/12/20〜12/31</dd><dt>コース・クラス</dt><dd>冬期特別講座</dd><dt>割引適用期間</dt><dd>なし</dd></dl></article>
+                    <article class="student-product" data-kind="single" data-ended="true"><strong>単発英語講座</strong><span class="order-status status-cancel">取消済み</span><dl><dt>受講期間</dt><dd>2026/02/25</dd><dt>コース・クラス</dt><dd>英語特別講座</dd><dt>割引適用期間</dt><dd>なし</dd></dl></article>
+                  </div>
+                </div>
+                <div class="order-list-card" id="student-orders">
+                  <div class="order-list-head"><h2>オーダー履歴 <span>(5)</span></h2><a href="history-variants/index.html">オーダー詳細の表示パターン</a></div>
+                  <details class="order-history" id="order-ODG-540281"><summary>ODG-540281　2026/03/05　<span class="order-status status-submitted">提出済</span><span class="order-summary-products">2025中1継続個別コース商品テスト <span class="order-status status-change">変更</span> ／ 英語教材 <span class="order-status status-cancel">キャンセル</span> ／ 中1継続クラス受講 <span class="order-status status-change">変更</span></span></summary><dl><dt>変更内容</dt><dd>2025中1継続個別コース商品テスト：社会 週1→週2、社会A→社会Bクラス。英語コース削除、理科コース追加。<br>英語教材：教材利用終了のためキャンセル。<br>中1継続クラス受講：4月分に春季キャンペーンを追加。</dd></dl></details>
+                  <details class="order-history" id="order-ODG-540280"><summary>ODG-540280　2026/03/01　<span class="order-status status-submitted">提出済</span><span class="order-summary-products">中1継続クラス受講・国語教材・数学教材・入会費・単発春期講習 <span class="order-status status-active">新規</span></span></summary><dl><dt>詳細</dt><dd>継続クラス、教材、入会費、春期講習を登録。</dd></dl></details>
+                  <details class="order-history" id="order-ODG-540279"><summary>ODG-540279　2026/02/20　<span class="order-status status-cancel">取消済</span><span class="order-summary-products">単発英語講座 <span class="order-status status-cancel">キャンセル</span></span></summary><dl><dt>詳細</dt><dd>取消理由：本人都合。</dd></dl></details>
+                  <details class="order-history" id="order-ODG-540270"><summary>ODG-540270　2026/01/20　<span class="order-status status-submitted">提出済</span><span class="order-summary-products">2025中1継続個別コース商品テスト・英語教材・単発英語講座 <span class="order-status status-active">新規</span></span></summary><dl><dt>詳細</dt><dd>個別商品と教材、単発講座を登録。</dd></dl></details>
+                  <details class="order-history" id="order-ODG-540260"><summary>ODG-540260　2025/12/01　<span class="order-status status-submitted">提出済</span><span class="order-summary-products">冬期講習 <span class="order-status status-active">新規</span></span></summary><dl><dt>詳細</dt><dd>冬期講習を登録。</dd></dl></details>
+                </div>
+                <div class="order-list-card" id="student-billing">
+                  <div class="order-list-head"><h2>請求項目履歴・請求予定 <span aria-live="polite">(請求予定4件・取消1件)</span></h2></div>
+                  <div class="order-toolbar"><button class="invoice-tab is-active" data-invoice="upcoming" aria-pressed="true">請求予定</button><button class="invoice-tab" data-invoice="history" aria-pressed="false">請求項目履歴</button></div>
+                  <div id="invoice-upcoming"><div class="invoice-summary" data-amount="46000" data-cancelled="1"><span>締日 2026/03/20　請求月 2026/04</span><strong>請求予定総額 ¥46,000</strong><span>対象4件・取消1件</span></div><div class="invoice-table-wrap" tabindex="0" aria-label="請求予定テーブル（横スクロール）"><table class="invoice-table"><thead><tr><th>商品</th><th>状態</th><th>対象月/期間</th><th>割引</th><th>請求金額</th><th>出所・取消理由</th></tr></thead><tbody><tr><td>中1継続クラス受講</td><td>予定</td><td>2026/04</td><td>春季キャンペーン</td><td>¥18,000<br><small>割引額 -¥2,000</small></td><td>変更オーダー <a href="#order-ODG-540281">ODG-540281</a></td></tr><tr><td>国語教材</td><td>予定</td><td>2026/04</td><td>なし</td><td>¥1,500</td><td>オーダー提出 <a href="#order-ODG-540280">ODG-540280</a></td></tr><tr><td>数学教材</td><td>予定</td><td>2026/04</td><td>なし</td><td>¥1,500</td><td>オーダー提出 <a href="#order-ODG-540280">ODG-540280</a></td></tr><tr><td>入会費</td><td>予定</td><td>2026/04</td><td>なし</td><td>¥25,000</td><td>オーダー提出 <a href="#order-ODG-540280">ODG-540280</a></td></tr><tr class="invoice-cancel"><td><del>中1継続クラス受講（変更前）</del></td><td>キャンセル・請求対象外</td><td>2026/04</td><td>なし</td><td><del>¥20,000</del></td><td>変更オーダーで上書き <a href="#order-ODG-540280">ODG-540280</a> → <a href="#order-ODG-540281">ODG-540281</a></td></tr></tbody></table></div><p class="invoice-note">取消行は請求予定総額に含めません。</p></div>
+                  <div id="invoice-history" style="display:none"><div class="invoice-summary"><span>請求履歴対象3件・取消2件</span><strong>確定請求合計 ¥42,000</strong></div><div class="invoice-table-wrap" tabindex="0" aria-label="請求項目履歴テーブル（横スクロール）"><table class="invoice-table"><thead><tr><th>商品</th><th>状態</th><th>対象月/期間</th><th>割引</th><th>請求金額</th><th>出所・取消理由</th></tr></thead><tbody><tr><td>2025中1継続個別コース商品テスト</td><td>確定</td><td>2026/03</td><td>兄弟割引・継続割引</td><td>¥24,000<br><small>割引額 -¥4,000</small></td><td>変更オーダー（明細変更反映） <a href="#order-ODG-540281">ODG-540281</a></td></tr><tr><td>冬期講習</td><td>確定</td><td>2025/12</td><td>なし</td><td>¥10,000</td><td>オーダー提出 <a href="#order-ODG-540260">ODG-540260</a></td></tr><tr><td>単発春期講習</td><td>確定</td><td>2026/03</td><td>なし</td><td>¥8,000</td><td>オーダー提出 <a href="#order-ODG-540280">ODG-540280</a></td></tr><tr class="invoice-cancel"><td><del>英語教材</del></td><td>キャンセル</td><td>2026/03</td><td>なし</td><td><del>¥3,000</del><br><small>請求対象外</small></td><td>商品キャンセル <a href="#order-ODG-540270">ODG-540270</a> → <a href="#order-ODG-540281">ODG-540281</a></td></tr><tr class="invoice-cancel"><td><del>単発英語講座</del></td><td>キャンセル</td><td>2026/02</td><td>なし</td><td><del>¥5,000</del><br><small>請求対象外</small></td><td>オーダーキャンセル・本人都合 <a href="#order-ODG-540270">ODG-540270</a> → <a href="#order-ODG-540279">ODG-540279</a></td></tr></tbody></table></div><p class="invoice-note">取消行は総額に含みません。</p></div>
+                </div>
+              </div>
             </div>
             <div id="tabContent-invoice" class="tab-content" style="display:none;">
               <div style="padding: 2rem; text-align: center; color: #706e6b;">請求書情報がここに表示されます</div>
@@ -1145,5 +1173,6 @@
         }
       };
     </script>
+    <script src="student-history.js"></script>
   </body>
 </html>

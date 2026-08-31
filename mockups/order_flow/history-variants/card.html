@@ -656,7 +656,7 @@
 
       // ===== ボタンハンドラ =====
       var buttonHandlers = {
-        btnBackToStudent: function() { MockupRouter.navigateTo('../student-detail.html'); },
+        btnBackToStudent: function() { MockupRouter.navigateTo('../student-detail.html?tab=order'); },
         btnSubmit: function() { console.log('提出 clicked'); },
         btnOrderChange: function() { MockupRouter.navigateTo('../product-add-change.html'); },
         btnCustomInvoice: function() { console.log('カスタム請求項目追加・変更 clicked'); }
