@@ -506,7 +506,7 @@
     </style>
   <link rel="stylesheet" href="student-history.css?v=b2bc234bac">
   <link rel="stylesheet" href="student-product-options.css?v=241788a164">
-  <link rel="stylesheet" href="student-order-options.css?v=7d884c3032">
+  <link rel="stylesheet" href="student-order-options.css?v=e4f82368e5">
   <link rel="stylesheet" href="student-billing-options.css?v=2d41f45d78">
 </head>
   <body>
@@ -927,7 +927,7 @@
             </div>
             <div id="tabContent-order" class="tab-content" style="display:none;">
               <div class="order-workspace">
-                <p class="student-options-intro">各セクションの表示案を切り替えて比較できます。選択した組み合わせはURLに保存されます。</p>
+                <p class="student-options-intro">生徒商品・請求項目は表示案を切り替えて比較できます。</p>
                 <div class="order-list-card" id="student-products">
                   <div class="order-list-head"><h2>生徒商品 <span aria-live="polite"></span></h2><span>基準日 2026/03/10（モック）</span></div>
                   <div class="order-toolbar"><button class="order-filter is-active" data-filter="continued" aria-pressed="true">継続商品</button><button class="order-filter" data-filter="single" aria-pressed="false">単発商品</button><button class="order-filter" data-filter="all" aria-pressed="false">すべて</button><label><input type="checkbox" id="showEnded"> 終了・キャンセルを含める</label></div>
@@ -942,11 +942,7 @@
                 </div>
                 <div class="order-list-card" id="student-orders">
                   <div class="order-list-head"><h2>オーダー履歴 <span>(5)</span></h2><a href="history-variants/index.html">オーダー詳細の表示パターン</a></div>
-                  <details class="order-history" id="order-ODG-540281"><summary>ODG-540281　2026/03/05　<span class="order-status status-submitted">提出済</span><span class="order-summary-products" role="list"><span role="listitem">2025中1継続個別コース商品テスト <span class="order-status status-change">変更</span></span><span role="listitem">英語教材 <span class="order-status status-cancel">キャンセル</span></span><span role="listitem">中1継続クラス受講 <span class="order-status status-change">変更</span></span></span></summary><dl><dt>変更内容</dt><dd>2025中1継続個別コース商品テスト：社会 週1→週2、社会A→社会Bクラス。英語コース削除、理科コース追加。<br>英語教材：教材利用終了のためキャンセル。<br>中1継続クラス受講：4月分に春季キャンペーンを追加。</dd></dl></details>
-                  <details class="order-history" id="order-ODG-540280"><summary>ODG-540280　2026/03/01　<span class="order-status status-submitted">提出済</span><span class="order-summary-products" role="list"><span role="listitem">中1継続クラス受講 <span class="order-status status-active">新規</span></span><span role="listitem">国語教材 <span class="order-status status-active">新規</span></span><span role="listitem">数学教材 <span class="order-status status-active">新規</span></span><span role="listitem">入会費 <span class="order-status status-active">新規</span></span><span role="listitem">単発春期講習 <span class="order-status status-active">新規</span></span></span></summary><dl><dt>詳細</dt><dd>継続クラス、教材、入会費、春期講習を登録。</dd></dl></details>
-                  <details class="order-history" id="order-ODG-540279"><summary>ODG-540279　2026/02/20　<span class="order-status status-cancel">取消済</span><span class="order-summary-products" role="list"><span role="listitem">単発英語講座 <span class="order-status status-cancel">キャンセル</span></span></span></summary><dl><dt>詳細</dt><dd>取消理由：本人都合。</dd></dl></details>
-                  <details class="order-history" id="order-ODG-540270"><summary>ODG-540270　2026/01/20　<span class="order-status status-submitted">提出済</span><span class="order-summary-products" role="list"><span role="listitem">2025中1継続個別コース商品テスト <span class="order-status status-active">新規</span></span><span role="listitem">英語教材 <span class="order-status status-active">新規</span></span><span role="listitem">単発英語講座 <span class="order-status status-active">新規</span></span></span></summary><dl><dt>詳細</dt><dd>個別商品と教材、単発講座を登録。</dd></dl></details>
-                  <details class="order-history" id="order-ODG-540260"><summary>ODG-540260　2025/12/01　<span class="order-status status-submitted">提出済</span><span class="order-summary-products" role="list"><span role="listitem">冬期講習 <span class="order-status status-active">新規</span></span></span></summary><dl><dt>詳細</dt><dd>冬期講習を登録。</dd></dl></details>
+                  <p class="order-history-source-note">作成日・提出日はモック用のサンプルです。</p>
                 </div>
                 <div class="order-list-card" id="student-billing">
                   <div class="order-list-head"><h2>請求項目履歴・請求予定 <span aria-live="polite">(請求予定4件・取消1件)</span></h2></div>
@@ -1179,7 +1175,8 @@
     </script>
     <script src="student-history.js?v=37a63c8044"></script>
     <script src="student-product-options.js?v=ed65be42d6"></script>
-    <script src="student-order-options.js?v=31ab3e10fa"></script>
+    <script src="student-order-data.js?v=ae2f8e4106"></script>
+    <script src="student-order-options.js?v=9e004e8636"></script>
     <script src="student-billing-options.js?v=397a264df6"></script>
   </body>
 </html>
