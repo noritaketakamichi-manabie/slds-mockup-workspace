@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ODG-540275 | オーダー</title>
+    <link rel="stylesheet" href="https://unpkg.com/@salesforce-ux/design-system/assets/styles/salesforce-lightning-design-system.min.css" />
+    <style>
+      body { margin: 0; font-family: "Salesforce Sans", Arial, sans-serif; background: #f3f3f3; }
+
+      /* ===== グローバルヘッダー ===== */
+      .sf-global-header {
+        display: flex; align-items: center; justify-content: space-between;
+        background: #032D60; height: 40px; padding: 0 0.75rem;
+      }
+      .sf-global-header__left { display: flex; align-items: center; gap: 0.5rem; }
+      .sf-global-header__logo svg { width: 32px; height: 22px; }
+      .sf-global-header__search {
+        display: flex; align-items: center;
+        background: rgba(255,255,255,0.15); border-radius: 4px;
+        padding: 4px 12px; min-width: 260px;
+        color: rgba(255,255,255,0.7); font-size: 0.8125rem;
+      }
+      .sf-global-header__search svg { margin-right: 6px; opacity: 0.7; }
+      .sf-global-header__right { display: flex; align-items: center; gap: 4px; }
+      .sf-global-header__right button {
+        background: none; border: none; color: rgba(255,255,255,0.8);
+        cursor: pointer; width: 28px; height: 28px;
+        display: flex; align-items: center; justify-content: center; border-radius: 4px;
+      }
+      .sf-global-header__right button:hover { background: rgba(255,255,255,0.1); }
+      .sf-global-header__right button svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.8); }
+      .sf-global-header__partners {
+        background: #0070d2; color: #fff; font-size: 0.6875rem; font-weight: 600;
+        padding: 2px 10px; border-radius: 3px; margin-right: 6px; white-space: nowrap;
+      }
+      .sf-global-header__avatar {
+        width: 26px; height: 26px; border-radius: 50%; background: #4BC076;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 0.75rem; font-weight: 600; margin-left: 4px;
+      }
+
+      /* ===== ナビゲーション ===== */
+      .nav-tab-with-arrow { display: flex; align-items: center; gap: 2px; }
+      .nav-arrow { font-size: 0.5rem; color: rgba(255,255,255,0.7); margin-left: 2px; }
+
+      /* ===== レコードタブバー ===== */
+      .record-tabs {
+        display: flex; align-items: center; background: #fff;
+        border-bottom: 1px solid #d8dde6; padding: 0 0.5rem;
+        height: 36px; font-size: 0.8125rem; overflow-x: auto;
+      }
+      .record-tab {
+        display: flex; align-items: center; gap: 4px;
+        padding: 0 0.75rem; height: 100%; white-space: nowrap;
+        color: #706e6b; text-decoration: none; border-bottom: 3px solid transparent; cursor: pointer;
+      }
+      .record-tab.is-active { color: #0070d2; border-bottom-color: #0070d2; font-weight: 600; }
+      .record-tab__close {
+        background: none; border: none; color: #706e6b; cursor: pointer;
+        font-size: 0.625rem; padding: 0; margin-left: 4px; display: flex; align-items: center;
+      }
+      .record-tab__close svg { width: 10px; height: 10px; fill: #706e6b; }
+
+      /* ===== Highlights Panel ===== */
+      .highlights-panel {
+        background: #fff; border-bottom: 1px solid #d8dde6; padding: 0.75rem 1rem;
+      }
+      .highlights-panel__top { display: flex; justify-content: space-between; align-items: flex-start; }
+      .highlights-panel__record { display: flex; align-items: center; gap: 0.75rem; }
+      .highlights-panel__icon {
+        width: 40px; height: 40px; border-radius: 6px;
+        background: #7F8DE1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .highlights-panel__icon svg { width: 24px; height: 24px; fill: #fff; }
+      .highlights-panel__label { font-size: 0.6875rem; color: #706e6b; }
+      .highlights-panel__name { font-size: 1.125rem; font-weight: 700; color: #181818; }
+      .highlights-panel__actions { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+      .highlights-panel__actions .slds-button_neutral,
+      .highlights-panel__actions .slds-button_outline-brand {
+        border-radius: 0; margin-left: -1px;
+      }
+      .highlights-panel__actions .slds-button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+      .highlights-panel__actions .slds-button:last-child { border-radius: 0 4px 4px 0; }
+      .highlights-panel__actions .slds-button_icon-border {
+        margin-right: 0.5rem;
+      }
+      .highlights-panel__fields {
+        display: flex; gap: 1.5rem; margin-top: 0.75rem; padding-left: 52px; flex-wrap: wrap;
+      }
+      .highlights-field { min-width: 80px; }
+      .highlights-field__label { font-size: 0.6875rem; color: #706e6b; }
+      .highlights-field__value { font-size: 0.8125rem; color: #181818; margin-top: 2px; }
+      a.field-link { color: #0070d2; text-decoration: none; }
+      a.field-link:hover { text-decoration: underline; }
+
+      /* ===== Path コンポーネント ===== */
+      .path-container {
+        background: #fff; padding: 0.75rem 1rem; border-bottom: 1px solid #d8dde6;
+      }
+      .path-steps {
+        display: flex; align-items: center; position: relative;
+        border-radius: 20px; overflow: hidden; height: 32px;
+        border: 1px solid #d8dde6;
+      }
+      .path-step {
+        flex: 1; text-align: center; font-size: 0.75rem; font-weight: 600;
+        padding: 0 0.75rem; height: 100%; display: flex;
+        align-items: center; justify-content: center;
+        position: relative; cursor: pointer; white-space: nowrap;
+        background: #f3f3f3; color: #706e6b;
+        border-right: 1px solid #d8dde6;
+      }
+      .path-step:last-child { border-right: none; }
+      .path-step.is-current {
+        background: #0070d2; color: #fff;
+      }
+      .path-step.is-complete {
+        background: #4bca81; color: #fff;
+      }
+      .path-step.is-complete .path-check {
+        margin-right: 4px;
+      }
+      .path-status-label {
+        font-size: 0.75rem; color: #706e6b; margin-top: 0.375rem;
+      }
+
+      /* ===== レコード本体 ===== */
+      .record-body {
+        display: flex; gap: 0.75rem; padding: 0.75rem; background: #f3f3f3;
+        min-height: 500px; padding-bottom: 3rem;
+      }
+      .record-body__left { flex: 0 0 63%; max-width: 63%; }
+      .record-body__right { flex: 1; min-width: 0; }
+
+      /* ===== セクションカード ===== */
+      .section-card {
+        background: #fff; border: 1px solid #d8dde6; border-radius: 4px; margin-bottom: 0.75rem;
+      }
+      .section-header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.75rem 1rem; cursor: pointer;
+      }
+      .section-header__left { display: flex; align-items: center; gap: 0.5rem; }
+      .section-header__toggle {
+        width: 16px; height: 16px; color: #706e6b;
+        transition: transform 0.2s; flex-shrink: 0;
+      }
+      .section-header__toggle.is-collapsed { transform: rotate(-90deg); }
+      .section-header__title { font-size: 0.875rem; font-weight: 700; color: #181818; }
+      .section-header__right { display: flex; align-items: center; gap: 0.5rem; }
+      .section-header__note { font-size: 0.75rem; color: #706e6b; }
+      .section-header__icon {
+        width: 24px; height: 24px; border-radius: 4px;
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .section-header__icon svg { width: 14px; height: 14px; fill: #fff; }
+
+      /* ===== データテーブル ===== */
+      .data-table {
+        width: 100%; border-collapse: collapse; font-size: 0.8125rem;
+      }
+      .data-table thead th {
+        padding: 8px 12px; text-align: left; font-weight: 600;
+        color: #181818; border-bottom: 1px solid #d8dde6;
+        background: #fafaf9; white-space: nowrap;
+      }
+      .data-table thead th .th-content { display: flex; align-items: center; gap: 4px; }
+      .data-table tbody td {
+        padding: 8px 12px; border-bottom: 1px solid #e5e5e5;
+        color: #181818; vertical-align: top;
+      }
+      .data-table tbody tr:hover { background: #f3f3f3; }
+      .data-table tbody td input[type="checkbox"] { accent-color: #0070d2; width: 16px; height: 16px; }
+      .data-table a { color: #0070d2; text-decoration: none; }
+      .data-table a:hover { text-decoration: underline; }
+      .row-num { color: #706e6b; }
+      .view-all-link {
+        display: block; text-align: center; padding: 0.5rem;
+        color: #0070d2; text-decoration: none; font-size: 0.8125rem;
+        border-top: 1px solid #e5e5e5;
+      }
+      .view-all-link:hover { text-decoration: underline; }
+      .course-list { list-style: none; padding: 0; margin: 0; font-size: 0.8125rem; }
+      .course-list li { line-height: 1.5; }
+      .course-list li::before { content: "\2022 "; color: #181818; }
+
+      /* ===== 右カラム ===== */
+      .right-card {
+        background: #fff; border: 1px solid #d8dde6; border-radius: 4px; margin-bottom: 0.75rem;
+      }
+      .right-card__header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.625rem 0.75rem; border-bottom: 1px solid #e5e5e5;
+      }
+      .right-card__header-left { display: flex; align-items: center; gap: 0.5rem; }
+      .right-card__icon {
+        width: 24px; height: 24px; border-radius: 4px;
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .right-card__icon svg { width: 14px; height: 14px; fill: #fff; }
+      .right-card__title { font-size: 0.875rem; font-weight: 600; color: #181818; }
+      .right-card__body { padding: 0.75rem; }
+      .right-card__empty { text-align: center; color: #706e6b; font-size: 0.8125rem; padding: 1rem; }
+
+      /* ===== Chatter / 活動タブ ===== */
+      .activity-tabs {
+        display: flex; border-bottom: 1px solid #d8dde6; padding: 0 0.75rem;
+      }
+      .activity-tab {
+        padding: 0.625rem 0.75rem; font-size: 0.8125rem; color: #706e6b;
+        cursor: pointer; border-bottom: 3px solid transparent; text-decoration: none;
+      }
+      .activity-tab.is-active { color: #0070d2; border-bottom-color: #0070d2; font-weight: 600; }
+      .chatter-body { padding: 0.75rem; }
+      .chatter-actions {
+        display: flex; gap: 0.5rem; margin-bottom: 0.75rem;
+      }
+      .chatter-action-btn {
+        padding: 0.375rem 0.75rem; font-size: 0.8125rem;
+        border: 1px solid #d8dde6; border-radius: 4px;
+        background: #fff; cursor: pointer; color: #181818;
+      }
+      .chatter-action-btn.is-active {
+        background: #0070d2; color: #fff; border-color: #0070d2;
+      }
+      .chatter-input-area {
+        border: 1px solid #d8dde6; border-radius: 4px; margin-bottom: 0.5rem;
+      }
+      .chatter-input {
+        width: 100%; min-height: 48px; border: none; padding: 0.5rem;
+        font-size: 0.8125rem; color: #706e6b; resize: vertical;
+        border-radius: 4px; box-sizing: border-box;
+      }
+      .chatter-input::placeholder { color: #b0adab; }
+      .chatter-toolbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.375rem 0.5rem; border-top: 1px solid #e5e5e5;
+      }
+      .chatter-toolbar__left { display: flex; gap: 0.25rem; }
+      .chatter-toolbar__btn {
+        background: none; border: none; cursor: pointer; color: #706e6b;
+        width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+      }
+      .chatter-toolbar__btn svg { width: 14px; height: 14px; fill: #706e6b; }
+      .chatter-feed-filter {
+        display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0;
+        font-size: 0.75rem; color: #706e6b;
+      }
+      .chatter-feed-filter svg { width: 14px; height: 14px; fill: #706e6b; }
+      .chatter-search {
+        display: flex; align-items: center; border: 1px solid #d8dde6;
+        border-radius: 4px; padding: 4px 8px; font-size: 0.75rem;
+      }
+      .chatter-search svg { margin-right: 4px; }
+      .chatter-search input {
+        border: none; outline: none; font-size: 0.75rem; width: 80px;
+      }
+
+      /* ===== Before/After 比較パネル ===== */
+      .ba-panel { padding: 0.5rem 0.75rem; }
+
+      .ba-row { display: flex; align-items: stretch; margin-bottom: 0.5rem; }
+      .ba-row:last-child { margin-bottom: 0; }
+      /* 新規はフル幅 */
+      .ba-row--full { display: block; }
+      .ba-col { flex: 1; min-width: 0; display: flex; }
+      .ba-arrow-col {
+        width: 32px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .ba-arrow-col svg { width: 18px; height: 18px; fill: #b0adab; }
+
+      .ba-card {
+        flex: 1; border: 1px solid #d8dde6; border-radius: 5px;
+        padding: 0.5rem 0.75rem; background: #fff; box-sizing: border-box;
+      }
+      .ba-card--new { border-left: 4px solid #04844b; background: #f4fbf7; }
+      .ba-card--change { border-left: 4px solid #0070d2; background: #f0f7ff; }
+      .ba-card--cancel { border-left: 4px solid #c23934; background: #fef6f5; }
+      .ba-card--before { border-left: 4px solid #939393; background: #fafaf9; }
+
+      .ba-badge {
+        display: inline-block; padding: 1px 8px; border-radius: 10px;
+        font-size: 0.625rem; font-weight: 700; color: #fff;
+        margin-right: 5px; vertical-align: middle;
+      }
+      .ba-badge--new { background: #04844b; }
+      .ba-badge--change { background: #0070d2; }
+      .ba-badge--cancel { background: #c23934; }
+      .ba-badge--before { background: #939393; }
+
+      .ba-product-name {
+        font-weight: 700; font-size: 0.8125rem; color: #181818;
+        margin-bottom: 0.375rem; line-height: 1.3;
+      }
+
+      /* グリッドレイアウト: フィールドを横並びに */
+      .ba-fields {
+        display: flex; flex-wrap: wrap; gap: 0.125rem 1rem;
+        font-size: 0.75rem;
+      }
+      .ba-field {
+        display: flex; align-items: baseline; gap: 0.25rem;
+        white-space: nowrap;
+      }
+      .ba-field__label {
+        color: #706e6b; font-weight: 600; font-size: 0.6875rem;
+      }
+      .ba-field__label::after { content: ":"; }
+      .ba-field__value { color: #181818; font-size: 0.75rem; }
+
+      /* コースなどリスト項目を1行カンマ区切りで */
+      .ba-inline-list {
+        display: flex; align-items: baseline; gap: 0.25rem;
+        font-size: 0.75rem; flex-wrap: wrap;
+      }
+      .ba-inline-list__label {
+        color: #706e6b; font-weight: 600; font-size: 0.6875rem;
+        flex-shrink: 0;
+      }
+      .ba-inline-list__label::after { content: ":"; }
+      .ba-inline-list__items {
+        display: flex; flex-wrap: wrap; gap: 0 0.375rem;
+        font-size: 0.75rem; color: #181818;
+      }
+      .ba-inline-list__items span::after { content: ","; color: #b0adab; }
+      .ba-inline-list__items span:last-child::after { content: ""; }
+
+      .ba-diff--added { color: #0070d2; font-weight: 600; }
+      .ba-diff--added-highlight {
+        color: #0070d2; font-weight: 600;
+        background: #d4edfc; padding: 1px 6px; border-radius: 3px;
+      }
+      .ba-diff--changed {
+        color: #0070d2; font-weight: 700;
+        background: #d4edfc; padding: 0 4px; border-radius: 3px;
+      }
+      .ba-diff--removed { color: #c23934; text-decoration: line-through; }
+
+      .ba-separator {
+        border: none; border-top: 1px dashed #e5e5e5; margin: 0 0 0.5rem 0;
+      }
+
+      /* ===== フッター ===== */
+      .sf-footer {
+        display: flex; align-items: center; padding: 0.375rem 0.75rem;
+        font-size: 0.75rem; color: #706e6b; background: #fff;
+        border-top: 1px solid #d8dde6; position: fixed;
+        bottom: 0; left: 0; right: 0; z-index: 10;
+      }
+      .sf-footer a { color: #0070d2; text-decoration: none; }
+      .sf-footer__arrow { margin-right: 4px; font-size: 0.625rem; }
+    </style>
+  </head>
+  <body>
+    <div class="slds-scope">
+
+      <!-- ===== グローバルヘッダー ===== -->
+      <div class="sf-global-header">
+        <div class="sf-global-header__left">
+          <div class="sf-global-header__logo">
+            <svg viewBox="0 0 48 32" width="32" height="22" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.1 6.2c1.7-1.8 4.1-2.9 6.8-2.9 3.3 0 6.2 1.7 7.9 4.3 1.4-.6 3-.9 4.7-.9 6.2 0 11.2 5 11.2 11.2S45.7 29 39.5 29c-.9 0-1.8-.1-2.6-.3-1.4 2.3-3.9 3.8-6.8 3.8-1.5 0-2.9-.4-4.1-1.1-1.5 2.9-4.6 4.8-8.1 4.8-4.1 0-7.6-2.7-8.8-6.5-.7.2-1.5.3-2.3.3-4.3 0-7.8-3.5-7.8-7.8 0-3.1 1.7-5.7 4.1-7.2-.4-1.1-.7-2.4-.7-3.7C2.4 4.9 7.4 0 13.4 0c3 0 5.7 1.2 7.6 3.2l-.9 3z" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sf-global-header__search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          検索...
+        </div>
+        <div class="sf-global-header__right">
+          <div class="sf-global-header__partners">Partners</div>
+          <button title="印刷"><svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg></button>
+          <button title="お気に入り"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+          <button title="ヘルプ"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg></button>
+          <button title="設定"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+          <button title="通知"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></button>
+          <div class="sf-global-header__avatar">T</div>
+        </div>
+      </div>
+
+      <!-- ===== グローバルナビゲーション ===== -->
+      <div class="slds-context-bar">
+        <div class="slds-context-bar__primary">
+          <div class="slds-context-bar__item slds-context-bar__dropdown-trigger slds-dropdown-trigger slds-dropdown-trigger_click slds-no-hover">
+            <div class="slds-context-bar__icon-action">
+              <button class="slds-button slds-icon-waffle_container slds-context-bar__button" title="アプリランチャー">
+                <span class="slds-icon-waffle">
+                  <span class="slds-r1"></span><span class="slds-r2"></span><span class="slds-r3"></span>
+                  <span class="slds-r4"></span><span class="slds-r5"></span><span class="slds-r6"></span>
+                  <span class="slds-r7"></span><span class="slds-r8"></span><span class="slds-r9"></span>
+                </span>
+              </button>
+            </div>
+            <span class="slds-context-bar__label-action slds-context-bar__app-name">
+              <span class="slds-truncate" title="Manabieユーザー管理">Manabieユーザー管...</span>
+            </span>
+          </div>
+        </div>
+        <nav class="slds-context-bar__secondary" role="navigation">
+          <ul class="slds-grid">
+            <li class="slds-context-bar__item">
+              <a href="../student-detail.html" class="slds-context-bar__label-action" title="ユーザー"><span class="nav-tab-with-arrow"><span class="slds-truncate">ユーザー</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="在籍状態"><span class="nav-tab-with-arrow"><span class="slds-truncate">在籍状態</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="学校"><span class="nav-tab-with-arrow"><span class="slds-truncate">学校</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="学校履歴"><span class="nav-tab-with-arrow"><span class="slds-truncate">学校履歴</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="紹介報酬"><span class="nav-tab-with-arrow"><span class="slds-truncate">紹介報酬</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="紹介"><span class="nav-tab-with-arrow"><span class="slds-truncate">紹介</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="フォーム"><span class="nav-tab-with-arrow"><span class="slds-truncate">フォーム</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+            <li class="slds-context-bar__item">
+              <a href="#" class="slds-context-bar__label-action" title="入退室記録"><span class="nav-tab-with-arrow"><span class="slds-truncate">入退室記録</span><span class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M7 10l5 5 5-5z"/></svg></span></span></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- ===== レコードタブバー ===== -->
+      <div class="record-tabs">
+        <a href="#" class="record-tab is-active">
+          ODG-540275 | オーダー
+          <button class="record-tab__close" title="閉じる"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        </a>
+        <a href="../product-add-change.html" class="record-tab">
+          オーダーグループ内商品...
+          <button class="record-tab__close" title="閉じる"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        </a>
+      </div>
+
+      <!-- ===== Highlights Panel ===== -->
+      <div class="highlights-panel">
+        <div class="highlights-panel__top">
+          <div class="highlights-panel__record">
+            <div class="highlights-panel__icon">
+              <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45C5.09 14.32 5 14.66 5 15c0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div>
+              <div class="highlights-panel__label">オーダー</div>
+              <div class="highlights-panel__name">ODG-540275</div>
+            </div>
+          </div>
+          <div class="highlights-panel__actions">
+            <button class="slds-button slds-button_neutral" id="btnBackToStudent">生徒画面に戻る</button>
+            <button class="slds-button slds-button_outline-brand" id="btnSubmit" disabled title="履歴表示モックのため操作できません">提出</button>
+            <button class="slds-button slds-button_neutral" id="btnOrderChange">オーダー内容変更</button>
+            <button class="slds-button slds-button_neutral" id="btnCustomInvoice" disabled title="履歴表示モックのため操作できません">カスタム請求項目追加・変更</button>
+          </div>
+        </div>
+        <div class="highlights-panel__fields">
+          <div class="highlights-field">
+            <div class="highlights-field__label">生徒</div>
+            <div class="highlights-field__value"><a href="../student-detail.html" class="field-link">テスト 太郎</a></div>
+          </div>
+          <div class="highlights-field">
+            <div class="highlights-field__label">メイン拠点</div>
+            <div class="highlights-field__value"><a href="#" class="field-link">オーダーテスト用教室</a></div>
+          </div>
+          <div class="highlights-field">
+            <div class="highlights-field__label">学年</div>
+            <div class="highlights-field__value">中1</div>
+          </div>
+          <div class="highlights-field">
+            <div class="highlights-field__label">入会</div>
+            <div class="highlights-field__value">新規</div>
+          </div>
+          <div class="highlights-field">
+            <div class="highlights-field__label">オーダー時に確定する請求項目金額</div>
+            <div class="highlights-field__value">&yen; 49,000</div>
+          </div>
+          <div class="highlights-field">
+            <div class="highlights-field__label">申請</div>
+            <div class="highlights-field__value">&nbsp;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Path コンポーネント ===== -->
+      <div class="path-container">
+        <div class="path-steps">
+          <div class="path-step is-current">下書き</div>
+          <div class="path-step">提出済</div>
+          <div class="path-step">取消済</div>
+          <div class="path-step">対応クローズ</div>
+        </div>
+        <div class="path-status-label">ステータス: 下書き</div>
+      </div>
+
+      <!-- ===== レコード本体 ===== -->
+      <div class="record-body">
+
+        <!-- ===== 左カラム ===== -->
+        <div class="record-body__left">
+
+<style>
+.hv-banner{background:#eef4fb;border:1px solid #b0c8e5;color:#16325c;padding:8px 12px;margin:0 0 12px;font-size:12px}.hv-nav{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}.hv-nav a{font-size:11px;color:#0070d2;text-decoration:none;border:1px solid #d8dde6;background:#fff;border-radius:4px;padding:5px 8px}.hv-nav a:hover{background:#f0f7ff}.hv-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.hv-actions button,.hv-toggle{font:inherit;font-size:11px;color:#0070d2;background:#fff;border:1px solid #d8dde6;border-radius:4px;padding:5px 9px;cursor:pointer}.hv-group{border:1px solid #d8dde6;border-radius:4px;margin:10px 12px;overflow:hidden}.hv-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fafaf9;padding:9px 11px}.hv-group-head>div{min-width:0}.hv-toggle{flex-shrink:0}.hv-name{font-weight:700;overflow-wrap:anywhere}.hv-summary{font-size:11px;color:#706e6b;margin-top:3px;overflow-wrap:anywhere}.hv-badge{font-size:10px;border-radius:10px;padding:2px 7px;margin-left:6px;font-weight:700;white-space:nowrap}.hv-new{background:#e5f5ea;color:#2e844a}.hv-change{background:#fff1d6;color:#8a5d00}.hv-cancel{background:#fbeaea;color:#ba0517}.hv-add{background:#e5f5ea;color:#2e844a}.hv-detail{padding:10px 11px}.hv-snapshots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.hv-snapshot{border-left:3px solid #d8dde6;padding-left:9px;min-width:0}.hv-snapshot.after{border-color:#0070d2}.hv-label{font-size:10px;color:#706e6b;font-weight:700}.hv-course{padding:6px 0;border-bottom:1px solid #eee;font-size:12px;overflow-wrap:anywhere}.hv-course:last-child{border-bottom:0}.hv-changed{background:#fff8e6}.hv-removed{background:#fbeaea;color:#ba0517}.hv-added{background:#e5f5ea;color:#2e844a}.hv-none{color:#706e6b}.hv-child-block{margin-top:10px}.hv-child-heading{font-size:11px;font-weight:700;padding:6px 0;border-bottom:1px solid #d8dde6}.hv-child-heading .hv-badge{margin-left:4px}.hv-child-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.hv-child-cell{padding:6px 9px;border-bottom:1px solid #eee;font-size:12px;overflow-wrap:anywhere}.hv-table-wrap{overflow-x:auto}.hv-table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}.hv-table th,.hv-table td{padding:8px;border-bottom:1px solid #e5e5e5;text-align:left;vertical-align:top}.hv-table th{background:#fafaf9;font-size:11px}.hv-table .parent{font-weight:700}.hv-table .child{padding-left:27px}.hv-table .changed{background:#fff8e6}.hv-hidden{display:none!important}.hv-status{font-size:11px;color:#706e6b;margin-left:6px}.slds-context-bar{max-width:100%;overflow-x:auto}.record-body__left{min-width:0}.hv-table-wrap{max-width:100%}@media(max-width:900px){.record-body__left{flex:1;max-width:none}.record-body{flex-direction:column}.record-body__right{width:100%}}@media(max-width:800px){.hv-snapshots,.hv-child-grid{grid-template-columns:1fr}.hv-group-head{align-items:flex-start}.hv-actions{flex-wrap:wrap}.highlights-panel__top{flex-wrap:wrap;gap:10px}.highlights-panel__actions{flex-wrap:wrap}}
+.hv-nav a[aria-current="page"]{border-color:#0070d2;background:#eef4fb;color:#005fb2;font-weight:700}.hv-child-block{margin-left:16px;border-left:2px solid #d8dde6;padding-left:10px}.hv-snapshot.after .hv-course.hv-changed:has(span){background:transparent}.hv-snapshot.after .hv-course.hv-changed:has(span) span{background:#fff8e6}#included-products > .section-header .section-header__title:after{content:'変更商品のみ変更前後を比較します';display:block;color:#706e6b;font-size:11px;font-weight:400;margin-top:3px}
+</style><div class="hv-banner">商品変更履歴プロトタイプ：カード型比較 <span class="hv-status" id="hv-status">A 展開</span></div><nav class="hv-nav"><a href="card.html?details=expanded" aria-current="page">A 展開</a><a href="card.html?details=collapsed">B 折りたたみ</a><a href="table.html?details=expanded">C テーブル展開</a><a href="table.html?details=collapsed">D テーブル折りたたみ</a><a href="index.html">一覧</a></nav><section id="included-products" class="section-card"><div class="section-header"><div class="section-header__left"><span class="section-header__title">含む商品 (6) <span class="hv-summary">親商品3件・付随商品3件</span></span></div><div class="hv-actions"><button id="hv-open" aria-pressed="false">すべて表示</button><button id="hv-close" aria-pressed="false">すべて折りたたむ</button></div></div><div id="hv-groups"><article class="hv-group" data-group="0" aria-label="中1継続クラス受講"><div class="hv-group-head"><div><div class="hv-name">中1継続クラス受講<span class="hv-badge hv-new">新規</span></div><div class="hv-summary">月額 ¥18,000 · 適用日 2026/03/01 · 受講期間 2026/03/01〜未定 · 付随商品 2件</div></div><button class="hv-toggle" aria-expanded="true" aria-controls="hv-detail-0">折りたたむ</button></div><div class="hv-detail" id="hv-detail-0"><div class="hv-single"><div class="hv-course">受講期間 2026/03/01〜未定</div><div class="hv-course">国語　週1コマ　国語Aクラス</div><div class="hv-course">数学　週2コマ　数学Bクラス</div><div class="hv-course">理科　週1コマ　未登録</div><div class="hv-course">金額 ¥18,000　割引 春季キャンペーン -¥1,000</div></div><div class="hv-child-block"><div class="hv-child-heading">国語教材 <span class="hv-badge hv-new">新規</span></div><div class="hv-single"><div class="hv-course">金額 ¥2,000</div></div></div><div class="hv-child-block"><div class="hv-child-heading">数学教材 <span class="hv-badge hv-new">新規</span></div><div class="hv-single"><div class="hv-course">金額 ¥2,000</div></div></div></div></article><article class="hv-group" data-group="1" aria-label="2025中1継続個別コース商品テスト"><div class="hv-group-head"><div><div class="hv-name">2025中1継続個別コース商品テスト<span class="hv-badge hv-change">変更</span></div><div class="hv-summary">月額 ¥24,000 · 適用日 2026/03/05 · 受講期間 2026/02/01〜2026/03/31 · 社会コマ数 週1→週2・クラスA→B／コース英語削除・理科追加／割引¥2,000→¥3,000／付随商品1件キャンセル</div></div><button class="hv-toggle" aria-expanded="true" aria-controls="hv-detail-1">折りたたむ</button></div><div class="hv-detail" id="hv-detail-1"><div class="hv-snapshots"><div class="hv-snapshot"><div class="hv-label">変更前</div><div class="hv-course">受講期間 2026/02/01〜2026/03/31</div><div class="hv-course">社会　週1コマ　社会Aクラス</div><div class="hv-course hv-removed">英語　週1コマ　英語Aクラス <span class="hv-badge hv-cancel">削除</span></div><div class="hv-course">割引　兄弟割引 -¥2,000</div></div><div class="hv-snapshot after"><div class="hv-label">変更後</div><div class="hv-course">受講期間 2026/02/01〜2026/03/31</div><div class="hv-course">社会　<span class="hv-changed">週2コマ</span>　<span class="hv-changed">社会Bクラス</span></div><div class="hv-course hv-added">理科　週1コマ　理科Cクラス <span class="hv-badge hv-add">追加</span></div><div class="hv-course">割引　兄弟割引 <span class="hv-changed">-¥3,000</span></div></div></div><div class="hv-child-block"><div class="hv-child-heading">英語教材 <span class="hv-badge hv-cancel">キャンセル</span></div><div class="hv-single"><div class="hv-course">金額 ¥2,000　キャンセル適用日 2026/03/05</div></div></div></div></article><article class="hv-group" data-group="2" aria-label="入会費"><div class="hv-group-head"><div><div class="hv-name">入会費<span class="hv-badge hv-new">新規</span></div><div class="hv-summary">単体商品 · 適用日 2026/03/01 · 金額 ¥25,000 · 付随商品 0件</div></div><button class="hv-toggle" aria-expanded="true" aria-controls="hv-detail-2">折りたたむ</button></div><div class="hv-detail" id="hv-detail-2"><div class="hv-single"><div class="hv-course">金額 ¥25,000</div></div></div></article></div></section>          <!-- オーダーの請求項目 (2) -->
+          <div class="section-card">
+            <div class="section-header" onclick="toggleSection('invoice-items')">
+              <div class="section-header__left">
+                <svg class="section-header__toggle" id="toggle-invoice-items" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 10l5 5 5-5z"/>
+                </svg>
+                <span class="section-header__title">オーダーの請求項目 (2)</span>
+              </div>
+              <div class="section-header__right">
+                <span class="section-header__note">2 個の項目 ・ 数秒前 に更新されました。</span>
+                <button class="slds-button slds-button_icon slds-button_icon-border" title="更新">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#706e6b"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="body-invoice-items">
+              <div class="hv-billing-wrap"><table class="data-table">
+                <thead>
+                  <tr>
+                    <th><div class="th-content">拠点 <svg width="10" height="10" viewBox="0 0 24 24" fill="#706e6b"><path d="M7 10l5 5 5-5z"/></svg></div></th>
+                    <th><div class="th-content">年度 <svg width="10" height="10" viewBox="0 0 24 24" fill="#706e6b"><path d="M7 10l5 5 5-5z"/></svg></div></th>
+                    <th><div class="th-content">請求月 <svg width="10" height="10" viewBox="0 0 24 24" fill="#706e6b"><path d="M7 10l5 5 5-5z"/></svg></div></th>
+                    <th><div class="th-content">商品名称 <svg width="10" height="10" viewBox="0 0 24 24" fill="#706e6b"><path d="M7 10l5 5 5-5z"/></svg></div></th>
+                    <th><div class="th-content">金額 <svg width="10" height="10" viewBox="0 0 24 24" fill="#706e6b"><path d="M7 10l5 5 5-5z"/></svg></div></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><a href="#">オーダーテスト...</a></td>
+                    <td><a href="#">2025</a></td>
+                    <td>2026/03</td>
+                    <td>2025中1継続個別コース商品テスト</td>
+                    <td>&yen; 24,000</td>
+                  </tr>
+                  <tr>
+                    <td><a href="#">オーダーテスト...</a></td>
+                    <td><a href="#">2025</a></td>
+                    <td>2026/03</td>
+                    <td>入会費</td>
+                    <td>&yen; 25,000</td>
+                  </tr>
+                </tbody>
+              </table></div>
+              <a href="#" class="view-all-link">すべて表示</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===== 右カラム ===== -->
+        <div class="record-body__right">
+
+          <!-- 家族 (0) -->
+          <div class="right-card">
+            <div class="right-card__header">
+              <div class="right-card__header-left">
+                <div class="right-card__icon" style="background: #e56798;">
+                  <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                </div>
+                <span class="right-card__title">家族 (0)</span>
+              </div>
+            </div>
+            <div class="right-card__empty">表示するレコードはありません</div>
+          </div>
+
+          <!-- 割引属性 (0) -->
+          <div class="right-card">
+            <div class="right-card__header">
+              <div class="right-card__header-left">
+                <div class="right-card__icon" style="background: #62b7ed;">
+                  <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                </div>
+                <span class="right-card__title">割引属性 (0)</span>
+              </div>
+              <button class="slds-button slds-button_neutral slds-button_small">編集</button>
+            </div>
+            <div class="right-card__empty">表示するレコードはありません</div>
+          </div>
+
+          <!-- 学力レベル -->
+          <div class="right-card">
+            <div class="right-card__header">
+              <div class="right-card__header-left">
+                <div class="right-card__icon" style="background: #4bc076;">
+                  <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                </div>
+                <span class="right-card__title">学力レベル@</span>
+              </div>
+              <button class="slds-button slds-button_neutral slds-button_small">編集</button>
+            </div>
+            <div class="right-card__empty">表示するレコードはありません</div>
+          </div>
+
+          <!-- Chatter / 活動 -->
+          <div class="right-card">
+            <div class="activity-tabs" id="activityTabBar">
+              <a href="#" class="activity-tab" data-activity-tab="chatter">Chatter</a>
+              <a href="#" class="activity-tab is-active" data-activity-tab="activity">活動</a>
+            </div>
+
+            <!-- Chatter タブ -->
+            <div class="chatter-body" id="activityContent-chatter" style="display:none;">
+              <div class="chatter-actions">
+                <button class="chatter-action-btn is-active">投稿</button>
+                <button class="chatter-action-btn">アンケート</button>
+              </div>
+              <div class="chatter-input-area">
+                <textarea class="chatter-input" placeholder="最新情報を共有します..."></textarea>
+                <div class="chatter-toolbar">
+                  <div class="chatter-toolbar__left">
+                    <button class="chatter-toolbar__btn" title="添付ファイル"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg></button>
+                  </div>
+                  <button class="slds-button slds-button_brand slds-button_small">共有</button>
+                </div>
+              </div>
+              <div class="chatter-feed-filter">
+                <svg viewBox="0 0 24 24"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                <span>すべてのフィードを表示</span>
+              </div>
+              <div class="chatter-search">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#b0adab"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" placeholder="このフィードを検索..." />
+              </div>
+            </div>
+
+            <!-- 活動タブ -->
+            <div class="chatter-body" id="activityContent-activity">
+              <div style="text-align: center; color: #706e6b; font-size: 0.8125rem; padding: 1.5rem;">
+                表示する活動がありません。
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ===== フッター ===== -->
+      <div class="sf-footer">
+        <span class="sf-footer__arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="#706e6b"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></span>
+        <a href="#">BackOffice</a>
+      </div>
+
+    </div>
+
+    <script>
+      // ===== セクション折りたたみ =====
+      function toggleSection(sectionId) {
+        var body = document.getElementById('body-' + sectionId);
+        var toggle = document.getElementById('toggle-' + sectionId);
+        if (body.style.display === 'none') {
+          body.style.display = 'block';
+          toggle.classList.remove('is-collapsed');
+        } else {
+          body.style.display = 'none';
+          toggle.classList.add('is-collapsed');
+        }
+      }
+
+      // ===== 活動/Chatter タブ切り替え =====
+      document.getElementById('activityTabBar').addEventListener('click', function(e) {
+        var tab = e.target.closest('.activity-tab');
+        if (!tab) return;
+        e.preventDefault();
+        document.querySelectorAll('.activity-tab').forEach(function(t) { t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        var tabName = tab.dataset.activityTab;
+        document.getElementById('activityContent-activity').style.display = tabName === 'activity' ? 'block' : 'none';
+        document.getElementById('activityContent-chatter').style.display = tabName === 'chatter' ? 'block' : 'none';
+      });
+
+      // ===== ボタンハンドラ =====
+      var buttonHandlers = {
+        btnBackToStudent: function() { MockupRouter.navigateTo('../student-detail.html'); },
+        btnSubmit: function() { console.log('提出 clicked'); },
+        btnOrderChange: function() { MockupRouter.navigateTo('../product-add-change.html'); },
+        btnCustomInvoice: function() { console.log('カスタム請求項目追加・変更 clicked'); }
+      };
+
+      Object.keys(buttonHandlers).forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', buttonHandlers[id]);
+      });
+
+      // ===== 画面遷移ユーティリティ =====
+      var MockupRouter = {
+        navigateTo: function(url) {
+          window.location.href = url;
+        }
+      };
+    </script>
+  <script>
+    // The fixture mirrors the visible comparison so this card can be reused by static QA tools.
+    var fixture = [
+      {name:'中1継続クラス受講', action:'新規', date:'2026/03/01', children:[{name:'国語教材',action:'新規'},{name:'数学教材',action:'新規'}]},
+      {name:'2025中1継続個別コース商品テスト', action:'変更', date:'2026/03/05', children:[{name:'英語教材',action:'キャンセル'}]},
+      {name:'入会費', action:'新規', date:'2026/03/01', children:[]}
+    ];
+
+    var groupButtons = document.querySelectorAll('.hv-toggle');
+    var openButton = document.getElementById('hv-open');
+    var closeButton = document.getElementById('hv-close');
+    var statusLabel = document.getElementById('hv-status');
+
+    function updateControls() {
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+      var openCount = groups.filter(function(g) { return g.querySelector('.hv-toggle').getAttribute('aria-expanded') === 'true'; }).length;
+      var allOpen = openCount === groups.length;
+      var allClosed = openCount === 0;
+      openButton.setAttribute('aria-pressed', String(allOpen));
+      closeButton.setAttribute('aria-pressed', String(allClosed));
+      statusLabel.textContent = allOpen ? 'A 展開' : allClosed ? 'B 折りたたみ' : '一部表示';
+      document.querySelectorAll('.hv-nav a').forEach(function(link) {
+        var isCurrent = allOpen && link.getAttribute('href') === 'card.html?details=expanded' || allClosed && link.getAttribute('href') === 'card.html?details=collapsed';
+        if (isCurrent) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+      });
+    }
+
+    function setGroup(i, isOpen) {
+      var group = document.querySelector('[data-group="' + i + '"]');
+      if (!group) return;
+      var detail = document.getElementById('hv-detail-' + i);
+      if (detail) detail.classList.toggle('hv-hidden', !isOpen);
+      var toggle = group.querySelector('.hv-toggle');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', group.getAttribute('aria-label') + 'の詳細を' + (isOpen ? '折りたたむ' : '展開する'));
+      toggle.textContent = isOpen ? '折りたたむ' : '展開する';
+      updateControls();
+    }
+
+    function setAll(isOpen) {
+      document.querySelectorAll('[data-group]').forEach(function(group) {
+        setGroup(group.getAttribute('data-group'), isOpen);
+      });
+    }
+
+    groupButtons.forEach(function(toggle) {
+      toggle.addEventListener('click', function() {
+        setGroup(toggle.closest('[data-group]').getAttribute('data-group'), toggle.getAttribute('aria-expanded') !== 'true');
+      });
+    });
+    openButton.addEventListener('click', function() { setAll(true); });
+    closeButton.addEventListener('click', function() { setAll(false); });
+
+    var initialExpanded = new URLSearchParams(location.search).get('details') !== 'collapsed';
+    setAll(initialExpanded);
+  </script></body>
+</html>
