@@ -52,10 +52,21 @@
     upcoming.style.display = isUpcoming ? '' : 'none'; history.style.display = isUpcoming ? 'none' : '';
     billingHeading.textContent = isUpcoming ? '(請求予定4件・取消1件)' : '(請求履歴3件・取消2件)';
   }); });
-  orderTab.querySelectorAll('a[href^="#order-"]').forEach(function (link) { link.addEventListener('click', function (event) {
-    event.preventDefault(); var target = document.querySelector(link.getAttribute('href')); if (!target) return;
-    target.open = true; target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.querySelector('summary').focus();
-  }); });
+  orderTab.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#order-"]');
+    if (!link || !orderTab.contains(link)) return;
+    var id = link.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    if (window.StudentOrderVariants) {
+      window.StudentOrderVariants.openOrder(id);
+    } else {
+      target.open = true;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.querySelector('summary').focus();
+    }
+  });
   if (new URLSearchParams(window.location.search).get('tab') === 'order') {
     var orderButton = document.querySelector('[data-tab="order"]'); if (orderButton) orderButton.click();
   }

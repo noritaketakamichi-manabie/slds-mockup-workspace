@@ -505,6 +505,9 @@
       a.field-link:hover { text-decoration: underline; }
     </style>
   <link rel="stylesheet" href="student-history.css">
+  <link rel="stylesheet" href="student-product-options.css">
+  <link rel="stylesheet" href="student-order-options.css">
+  <link rel="stylesheet" href="student-billing-options.css">
 </head>
   <body>
     <div class="slds-scope">
@@ -924,6 +927,7 @@
             </div>
             <div id="tabContent-order" class="tab-content" style="display:none;">
               <div class="order-workspace">
+                <p class="student-options-intro">各セクションの表示案 A / B を切り替えて比較できます。選択した組み合わせはURLに保存されます。</p>
                 <div class="order-list-card" id="student-products">
                   <div class="order-list-head"><h2>生徒商品 <span aria-live="polite"></span></h2><span>基準日 2026/03/10（モック）</span></div>
                   <div class="order-toolbar"><button class="order-filter is-active" data-filter="continued" aria-pressed="true">継続商品</button><button class="order-filter" data-filter="single" aria-pressed="false">単発商品</button><button class="order-filter" data-filter="all" aria-pressed="false">すべて</button><label><input type="checkbox" id="showEnded"> 終了・キャンセルを含める</label></div>
@@ -1174,5 +1178,8 @@
       };
     </script>
     <script src="student-history.js"></script>
+    <script src="student-product-options.js"></script>
+    <script src="student-order-options.js"></script>
+    <script src="student-billing-options.js"></script>
   </body>
 </html>

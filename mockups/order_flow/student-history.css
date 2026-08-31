@@ -1,4 +1,5 @@
 /* Student order history: readable product first layout */
+.student-options-intro { margin: 0; padding: 8px 12px; background: #eef4fb; border: 1px solid #b0c8e5; color: #16325c; font-size: 12px; }
 .order-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
